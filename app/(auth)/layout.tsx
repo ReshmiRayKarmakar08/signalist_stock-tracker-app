@@ -4,10 +4,11 @@ import Image from "next/image";
 
 const Layout = ({ children }: { children: ReactNode }) => {
   return (
-    <main className="min-h-screen text-gray-400 auth-layout">
-      
-      <section className="auth-left-section scrollbar-hide-default">
-        <Link href="/" className="auth-logo">
+    <main className="grid min-h-screen grid-cols-1 lg:grid-cols-2 bg-black text-gray-400">
+
+      {/* LEFT */}
+      <section className="flex flex-col justify-center px-8 lg:px-16 bg-black">
+        <Link href="/" className="mb-8">
           <Image
             src="/assets/icons/logo.svg"
             alt="Signalist logo"
@@ -17,48 +18,52 @@ const Layout = ({ children }: { children: ReactNode }) => {
           />
         </Link>
 
-        <div className="pb-6 lg:pb-8 flex-1">{children}</div>
+        <div className="w-full max-w-md">
+          {children}
+        </div>
       </section>
 
-      <section className="auth-right-section">
-        <div className="z-10 relative lg:mt-4 lg:mb-16">
-          <blockquote className="auth-blockquote">
+      {/* RIGHT */}
+      <section className="hidden lg:flex flex-col bg-[#0f0f0f] p-10 overflow-hidden">
+
+        {/* TESTIMONIAL — top portion */}
+        <div className="mb-8">
+          <blockquote className="text-lg text-gray-200 mb-6 leading-relaxed">
             Signalist turned my watchlist into a winning list. The alerts are
             spot-on, and I feel more confident making moves in the market
           </blockquote>
 
           <div className="flex items-center justify-between">
             <div>
-              <cite className="auth-testimonial-author">
-                Ethan R.
-              </cite>
-              <p className="max-md:text-xs text-gray-500">
-                Retail Investor
-              </p>
+              <p className="text-white font-semibold">- Ethan R.</p>
+              <p className="text-gray-500 text-sm">Retail Investor</p>
             </div>
 
-            <div className="flex items-center gap-0.5">
+            <div className="flex gap-1">
               {[1, 2, 3, 4, 5].map((star) => (
                 <Image
+                  key={star}
                   src="/assets/icons/star.svg"
                   alt="Star"
-                  key={star}
                   width={20}
                   height={20}
-                  className="w-5 h-5"
                 />
               ))}
             </div>
           </div>
         </div>
 
-        <Image
-          src="/assets/images/dashboard-preview.png"
-          alt="Dashboard Preview"
-          width={1440}
-          height={1150}
-          className="auth-dashboard-preview absolute top-0 -z-10"
-        />
+        {/* DASHBOARD PREVIEW — bottom portion, visible screenshot */}
+        <div className="relative flex-1 rounded-xl overflow-hidden border border-gray-800">
+          <Image
+            src="/assets/images/dashboard-preview.png"
+            alt="Dashboard Preview"
+            fill
+            className="object-cover object-top"
+            priority
+          />
+        </div>
+
       </section>
 
     </main>
